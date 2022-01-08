@@ -4,6 +4,7 @@ vk-botting-java is a basic package to build async VK chatbots
 > Note: If you have any suggestions/questions/feedback for this wiki 
 > please contact [SweeTHearT#3200](https://discordapp.com/users/719280002079654069) via Discord
 
+before using my library, check [official VK API documentation](https://dev.vk.com/method)
 ## Quiq start:
 First of all, in your vk group (bot) in the settings, you need to create a token and set the longpoll API.
 
