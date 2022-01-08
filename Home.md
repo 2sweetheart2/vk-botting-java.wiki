@@ -1,0 +1,130 @@
+# vk-botting-java
+vk-botting-java is a basic package to build async VK chatbots
+
+> Note: If you have any suggestions/questions/feedback for this wiki 
+> please contact [SweeTHearT#3200](https://discordapp.com/users/719280002079654069) via Discord
+
+## Quiq start:
+First of all, in your vk group (bot) in the settings, you need to create a token and set the longpoll API.
+
+You can find these in Manage -> API usage -> Access tokens AND Long Poll API.
+
+In the Long POll API section, you need to enable it and select which events you need in the event type.
+
+***
+
+## Start up bot:
+```java
+public class main {
+    
+    Bot bot;
+    public static void main(String[] args) {
+        new main("your group token", your group id);
+    }
+
+    public main(String token, int group_id) {
+        bot = new Bot(group_id, token);
+    }
+    
+}
+```
+## Send message:
+to send a message from a bot, you need to create a message object with the text and the chat peer id
+```java
+public class main {
+
+    Bot bot;
+    public static void main(String[] args) {
+        new main("token", 206251059);
+    }
+
+    public main(String token, int group_id) {
+        bot = new Bot(group_id, token);
+        Message message = new Message();
+        message.setText("simple text");
+        message.setPeerId(2000000001);
+        bot.sendMessage(message);
+    }
+
+}
+```
+## Send another method
+the second parameter of the method is a string with all parameters you need
+```java
+public class main {
+
+    Bot bot;
+    public static void main(String[] args) {
+        new main("token", 206251059);
+    }
+
+    public main(String token, int group_id) {
+        bot = new Bot(group_id, token);
+        bot.sendMethd("user.get","user_id=user_id...",(response, code) -> {
+            System.out.println("RESPONSE="+response+"\nCODE="+code);
+        });
+    }
+
+}
+```
+## Handle Events
+There are two ways you can handle LongPoll events
+
+### First way:
+you create another class and extends LongPoll:
+
+Main.class
+```java
+public class main {
+
+    Bot bot;
+
+    public static void main(String[] args) {
+        new main("token", 206251059);
+    }
+
+    public main(String token, int group_id) {
+        bot = new Bot(group_id, token);
+        new LongPollHandler(token, group_id);
+    }
+
+}
+```
+LongPollHandler.class
+
+Be careful, in order for LongPoll to work, you need to create a constructor with super(token, groupId)
+```java
+public class LongPollHandler extends LongPoll {
+    public LongPollHandler(String token, int group_id) {
+        super(token, group_id);
+    }
+
+    @Override
+    protected void onMessageNew(Message message) {
+        System.out.println(message.getText());
+    }
+}
+```
+### Second way:
+
+You do the same thing, but only in the main class
+```java
+public class main extends LongPoll {
+
+    Bot bot;
+
+    public static void main(String[] args) {
+        new main("token", 206251059);
+    }
+
+    public main(String token, int group_id) {
+        super(token,group_id);
+        bot = new Bot(group_id, token);
+    }
+
+    @Override
+    protected void onMessageNew(Message message) {
+        System.out.println(message.getText());
+    }
+}
+```
