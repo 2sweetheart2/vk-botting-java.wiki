@@ -11,6 +11,12 @@ First of all, in your vk group (bot) in the settings, you need to create a token
 You can find these in Manage -> API usage -> Access tokens AND Long Poll API.
 
 In the Long POll API section, you need to enable it and select which events you need in the event type.
+***
+## Download
+
+download the library from [here](https://github.com/2sweetheart2/vk-botting-java/releases), add this file into your project.
+
+For download intellij IDEA: put jar library into some place in your project -> right click on jar library -> select "Add as library..."
 
 ***
 
