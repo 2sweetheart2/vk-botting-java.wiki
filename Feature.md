@@ -19,7 +19,7 @@ public class main extends LongPoll {
         super(token,group_id);
         bot = new Bot(group_id, token);
         // set a boolean flag about the need to check onMessageNew event after the command message
-        bot.setBreakAfterCommand(false);
+        bot.setBreakAfterCommand(true);
         // reg new command and print all arguments after command message
         regCommand("!test command",(message, args) -> {for(String o : args) System.out.println(o);});
     }
