@@ -56,3 +56,12 @@ occurs every time the user deny sending messages. Passes the MessageDeny object
         System.out.println(messageDeny.getUserId());
     }
 ```
+
+## onSomeEvent
+this event is made for an event that has not yet been processed in the bot's libraries and transmits the event type and the JSONObject of this message
+```java
+    @Override
+    protected void onSomeEvent(String type, JSONObject object) {
+        System.out.println("EVENT="+type);
+    }
+```
