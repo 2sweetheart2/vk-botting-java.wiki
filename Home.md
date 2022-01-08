@@ -35,7 +35,7 @@ public class main {
 
     Bot bot;
     public static void main(String[] args) {
-        new main("token", 206251059);
+        new main("token", id);
     }
 
     public main(String token, int group_id) {
@@ -55,7 +55,7 @@ public class main {
 
     Bot bot;
     public static void main(String[] args) {
-        new main("token", 206251059);
+        new main("token", id);
     }
 
     public main(String token, int group_id) {
@@ -80,7 +80,7 @@ public class main {
     Bot bot;
 
     public static void main(String[] args) {
-        new main("token", 206251059);
+        new main("token", id);
     }
 
     public main(String token, int group_id) {
@@ -114,7 +114,7 @@ public class main extends LongPoll {
     Bot bot;
 
     public static void main(String[] args) {
-        new main("token", 206251059);
+        new main("token", id);
     }
 
     public main(String token, int group_id) {
