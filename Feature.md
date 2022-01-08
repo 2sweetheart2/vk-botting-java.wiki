@@ -72,7 +72,7 @@ public class main extends LongPoll {
     Bot bot;
 
     public static void main(String[] args) {
-        new main(creditial.TOKEN, 206251059);
+        new main("token", id);
     }
 
     public main(String token, int group_id) {
