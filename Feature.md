@@ -17,11 +17,11 @@ public class main extends LongPoll {
 
     public main(String token, int group_id) {
         super(token,group_id);
-        bot = new Bot(group_id, token);
+        bot = new Bot(group_id, token, PREFIX);
         // set a boolean flag about the need to check onMessageNew event after the command message
         bot.setBreakAfterCommand(true);
         // reg new command and print all arguments after command message
-        regCommand("!test command",(message, args) -> {for(String o : args) System.out.println(o);});
+        regCommand("test command");
     }
 
     // this event doesn't work because the false flag was set
@@ -29,6 +29,16 @@ public class main extends LongPoll {
     protected void onMessageNew(Message message) {
         System.out.println("NEW MESSAGE="+message);
     }
+     
+    @Override
+    protected void onCommand(Message message,String command, String[] args) {
+        Message m = new Message();
+        m.setText("ARGS="+String.join(" ",args));
+        // reply with a message to a message
+        m.setReply(message);
+        bot.sendMessage(m);
+    }
+
 
 }
 ```
@@ -45,7 +55,7 @@ public class main extends LongPoll {
 
     public main(String token, int group_id) {
         super(token,group_id);
-        bot = new Bot(group_id, token);
+        bot = new Bot(group_id, token, PREFIX);
     }
     
     @Override
@@ -77,24 +87,20 @@ public class main extends LongPoll {
 
     public main(String token, int group_id) {
         super(token,group_id);
-        bot = new Bot(group_id, token);
+        bot = new Bot(group_id, token, "!");
+        //  bot will be triggered if a message from the user starts switch !command test
+        onCommand("command test");
         //  bot will be triggered if a message from the user starts switch !command
-        onCommand("!command",(message, args) -> {
-            System.out.println(message.getFromId()+" command form id");
-            Message m = new Message();
-            m.setText(message.getText());
-            // reply with a message to a message
-            m.setReply(message);
-            bot.sendMessage(m);
-        });
-        //  bot will be triggered if a message from the user starts switch /command
-        onCommand("/command",(message, args) -> {
-            Message m = new Message();
-            m.setText(message.getText());
-            // reply with a message to a message
-            m.setReply(message);
-            bot.sendMessage(m);
-        });
+        onCommand("command")
+    }
+
+    @Override
+    protected void onCommand(Message message,String command, String[] args) {
+        Message m = new Message();
+        m.setText("ARGS="+String.join(" ",args));
+        // reply with a message to a message
+        m.setReply(message);
+        bot.sendMessage(m);
     }
 }
 ```
