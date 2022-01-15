@@ -110,6 +110,11 @@ public class LongPollHandler extends LongPoll {
     protected void onMessageNew(Message message) {
         System.out.println(message.getText());
     }
+
+    @Override
+    protected void onReady() {
+        System.out.println("Bot is ready to work");
+    }
 }
 ```
 ### Second way:
@@ -132,6 +137,11 @@ public class main extends LongPoll {
     @Override
     protected void onMessageNew(Message message) {
         System.out.println(message.getText());
+    }
+
+    @Override
+    protected void onReady() {
+        System.out.println("Bot is ready to work");
     }
 }
 ```
