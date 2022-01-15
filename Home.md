@@ -30,7 +30,7 @@ public class main {
     }
 
     public main(String token, int group_id) {
-        bot = new Bot(group_id, token);
+        bot = new Bot(group_id, token, PREFIX);
     }
     
 }
@@ -46,7 +46,7 @@ public class main {
     }
 
     public main(String token, int group_id) {
-        bot = new Bot(group_id, token);
+        bot = new Bot(group_id, token, PREFIX);
         Message message = new Message();
         message.setText("simple text");
         message.setPeerId(2000000001);
@@ -66,7 +66,7 @@ public class main {
     }
 
     public main(String token, int group_id) {
-        bot = new Bot(group_id, token);
+        bot = new Bot(group_id, token, PREFIX);
         bot.sendMethd("user.get","user_id=user_id...",(response, code) -> {
             System.out.println("RESPONSE="+response+"\nCODE="+code);
         });
@@ -91,7 +91,7 @@ public class main {
     }
 
     public main(String token, int group_id) {
-        bot = new Bot(group_id, token);
+        bot = new Bot(group_id, token, PREFIX);
         new LongPollHandler(token, group_id);
     }
 
@@ -126,7 +126,7 @@ public class main extends LongPoll {
 
     public main(String token, int group_id) {
         super(token,group_id);
-        bot = new Bot(group_id, token);
+        bot = new Bot(group_id, token, PREFIX);
     }
 
     @Override
