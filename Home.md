@@ -14,7 +14,7 @@ In the Long POll API section, you need to enable it and select which events you 
 ***
 ## Download
 
-download the library from [here](https://github.com/2sweetheart2/vk-botting-java/releases), add this file into your project.
+download the library from [here](https://github.com/2sweetheart2/vk-botting-java/releases/latest), add this file into your project.
 
 For download intellij IDEA: put jar library into some place in your project -> right click on jar library -> select "Add as library..."
 
